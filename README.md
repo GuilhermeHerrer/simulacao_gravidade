@@ -1,16 +1,18 @@
-# Simulador De Gravidade 2D
+# Simulador De Gravidade 3D/2D
 
 Simulação de gravitação N-corpos em Rust utilizando Macroquad.
 
 ## O que é? 
 
-Uma simulação física que modeal a atração gravitacional utilizando um modelo newtoniano entre múltiplos objetos.
+Uma simulação física que modela a atração gravitacional utilizando um modelo newtoniano entre múltiplos objetos, apresentando a distorção gerada pela gravidade em volta dos corpos usando a equação do paraboloide de Flamm.
 
 ## Features
 
 - Cálculo de força gravitacional entre objetos.
 - Colisão entre objetos (rebote alteravel).
 - Colisão com bordas da tela.
+- Câmera 3D movimentável com AWSD, e zoom com Q e E.
+- Grid distorcivel pela massa dos objetos.
 
 ## Como rodar
 
@@ -19,13 +21,22 @@ Uma simulação física que modeal a atração gravitacional utilizando um model
 - Rust 1.70+
 - Cargo
 
-### Instalação e execução
+### Instalação
 
 ```bash
 git clone https://github.com/GuilhermeHerrer/simulacao_gravidade.git
-cd simulacao_gravidade
-cargo run --release
 ```
+
+### Execução
+
+Para a execução, escolha um arquivo e use o seguinte código no terminal, substituindo o nome 'ALTERE AQUI' para o nome do arquivo escolhido
+sem a extensão .rs.
+
+```
+cargo run --bin ALTERE AQUI
+```
+
+Lembre-se de estar dentro da pasta.
 
 ## Estrutura do código
 
