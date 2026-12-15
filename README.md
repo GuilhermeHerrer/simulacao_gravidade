@@ -2,7 +2,10 @@
 
 Simulação de gravitação N-corpos em Rust utilizando Macroquad.
 
-![Demonstração da simulação](https://i.imgur.com/PmqPddV.gif)
+<div align='center'>
+  <img width="500" height="282" alt="gif_simulacao_grav" src="https://github.com/user-attachments/assets/a3748db9-316e-4dd0-bd0b-873b1a04da9a" />
+</div>
+
 
 ## O que é? 
 
