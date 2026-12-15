@@ -2,6 +2,8 @@
 
 Simulação de gravitação N-corpos em Rust utilizando Macroquad.
 
+![Demonstração da simulação](https://i.imgur.com/PmqPddV.gif)
+
 ## O que é? 
 
 Uma simulação física que modela a atração gravitacional utilizando um modelo newtoniano entre múltiplos objetos, apresentando a distorção gerada pela gravidade em volta dos corpos usando a equação do paraboloide de Flamm.
@@ -11,7 +13,7 @@ Uma simulação física que modela a atração gravitacional utilizando um model
 - Cálculo de força gravitacional entre objetos.
 - Colisão entre objetos (rebote alteravel).
 - Colisão com bordas da tela.
-- Câmera 3D movimentável com AWSD, e zoom com Q e E.
+- Câmera 3D movimentável o mouse (talvez seja necessário alterar o valor de suavização no código dependendo da DPI do mouse utilizado).
 - Grid distorcivel pela massa dos objetos.
 
 ## Como rodar
@@ -40,12 +42,25 @@ Lembre-se de estar dentro da pasta.
 
 ## Estrutura do código
 
+### Versão 2D
+
 - `Objeto` - Struct que representa cada corpo na simulação.
-- `desenhar()` - Desenha os corpos
-- `calcular_gforce()` - Calcula força gravitacional
-- `checar_colisao()` - Detecta colisões e retorna um Option<>
-- `colisoes_paredes()` - Colisão com bordas
-- `atualizar_pos() e acelerar()` - Integração numérica
+- `desenhar()` - Desenha os corpos.
+- `calcular_gforce()` - Calcula força gravitacional.
+- `checar_colisao()` - Detecta colisões e retorna um Option<>.
+- `colisoes_paredes()` - Colisão com bordas.
+- `atualizar_pos() e acelerar()` - Integração numérica.
+
+### Versão 3D
+
+- `Objeto` - Struct que representa cada corpo na simulação 3D.
+- `CameraPos` - Struct com os métodos novo() e atualizar_camera_pos(), responsável pelo controle da câmera orbital em coordenadas esféricas (rotação com clique e arrasto do mouse e zoom pelo scroll).
+- `desenhar_esfera()` - Desenha cada corpo em 3D ajustando sua coordenada Z conforme a curvatura local do espaço.
+- `calcular_gforce()` - Calcula o vetor de aceleração gravitacional em 3D entre dois objetos.
+- `checar_colisao()` - Detecta colisões entre as esferas e retorna as velocidades invertidas em um Option<>.
+- `atualizar_pos() e acelerar()` - Integração numérica para atualizar velocidade e posição 3D dos corpos.
+- `calcular_z()` - Calcula a distorção vertical total no ponto (x, y) somando a deformação gerada por cada corpo através da equação do paraboloide de Flamm.
+- `desenhar_grid()` - Constrói e renderiza a malha 3D deformada conectando os pontos calculados por calcular_z().
 
 ## Autor
 
